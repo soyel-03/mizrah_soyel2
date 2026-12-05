@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: soyel-tamima-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+  - type: web
+    name: soyel-tamima-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: soyel-tamima-backend
+          property: url
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

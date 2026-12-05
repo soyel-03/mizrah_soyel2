@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soyel ❤️ Tamima — Be Intehaan</title>
+    <link rel="stylesheet" href="./frontend/src/styles/main.css" />
+    <style>
+      /* Fallback serif/sans stack when opened offline without Google Fonts */
+      :root {
+        --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="floating-hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="top-nav">
+        <div class="nav-inner">
+          <div class="brand-mark">Soyel <span>♥</span> Tamima</div>
+          <nav class="nav-links">
+            <a href="#timer">Timer</a>
+            <a href="#music">Songs</a>
+            <a href="#memories">Memories</a>
+            <a href="#gallery">Photos</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#games">Puzzles</a>
+            <a href="#flirt">Flirt &amp; Jokes</a>
+            <a href="#notes">Notes</a>
+          </nav>
+          <span class="status-pill" id="store-badge">Mode: Instant Preview</span>
+        </div>
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <section class="hero-section" id="top">
+          <div class="container hero-grid">
+            <div>
+              <div class="hero-badge"><span>For Tamima</span> • Crafted with Be Intehaan Love by Soyel</div>
+              <h1 class="hero-title">
+                Our Little Universe, <span class="accent">Soyel &amp; Tamima</span>
+              </h1>
+              <p class="hero-desc">
+                From a shy first plate of momos at Noodle Time on 14th November 2024, to a sneaky
+                toy bike surprise when you asked for my Duke, to meeting again on 14th November 2026
+                in the exact same shirt—every moment with you deserves its own forever home.
+              </p>
+              <div class="hero-actions">
+                <a href="#memories" class="btn btn-primary">Relive Our Memories</a>
+                <a href="#games" class="btn btn-secondary" id="unlock-badge-btn">Play &amp; Tease (0 Unlocked)</a>
+                <button type="button" class="btn btn-gold" id="open-letter-btn">Secret Letter</button>
+              </div>
+              <div class="date-pills">
+                <div class="date-pill"><strong>Birthday Queen</strong>31st August 2006</div>
+                <div class="date-pill"><strong>Anniversary</strong>20th October 2024</div>
+                <div class="date-pill"><strong>Noodle Time Day</strong>14th November 2024</div>
+              </div>
+              <div class="lyric-ribbon">
+                “Be intehaan, be intehaan... Yun pyaar kar, be intehaan.”
+                <small>Be Intehaan • Atif Aslam (Race 2)</small>
+              </div>
+            </div>
+
+            <div class="hero-polaroid-stack" id="hero-polaroids"></div>
+          </div>
+        </section>
+
+        <!-- TIMER -->
+        <section id="timer">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-kicker">Every Second Counts</span>
+              <h2 class="section-title">How Long You’ve Owned My Heart</h2>
+              <p class="section-subtitle">
+                Ticking live since our anniversary on 20th October 2024—and honestly, every single
+                second with you still flies by too fast.
+              </p>
+            </div>
+            <div class="glass-card">
+              <div class="timer-grid">
+                <div class="timer-box"><div class="timer-num" id="t-days">0</div><div class="timer-label">Days Together</div></div>
+                <div class="timer-box"><div class="timer-num" id="t-hours">00</div><div class="timer-label">Hours</div></div>
+                <div class="timer-box"><div class="timer-num" id="t-mins">00</div><div class="timer-label">Minutes</div></div>
+                <div class="timer-box"><div class="timer-num" id="t-secs">00</div><div class="timer-label">Seconds</div></div>
+              </div>
+              <div class="milestone-badges">
+                <div class="milestone-chip"><h4>Tamima’s Next Birthday (31 Aug)</h4><p id="bday-countdown"></p></div>
+                <div class="milestone-chip"><h4>Next Anniversary (20 Oct)</h4><p id="anniv-countdown"></p></div>
+                <div class="milestone-chip"><h4>Since Noodle Time (14 Nov 2024)</h4><p id="meet-days"></p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MUSIC PLAYER -->
+        <section id="music">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-kicker">Playing Automatically One By One</span>
+              <h2 class="section-title">Songs That Sound Like Us</h2>
+              <p class="section-subtitle">
+                Famous lines from each song play automatically one after another in the background (audio only, no video).
+              </p>
+            </div>
+            <div class="glass-card music-layout">
+              <div class="vinyl-stage">
+                <div class="vinyl-disc" id="vinyl-disc"></div>
+                <div style="text-align:center;">
+                  <h3 id="song-title" style="font-family:var(--font-display);font-size:1.45rem;">Be Intehaan</h3>
+                  <p id="song-meta" style="color:var(--muted);font-size:0.9rem;"></p>
+                </div>
+                <div style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;">
+                  <button type="button" class="btn btn-primary" id="play-toggle-btn">▶ Play Famous Lines</button>
+                  <button type="button" class="btn btn-secondary" id="next-song-btn">Next Song ⏭</button>
+                </div>
+              </div>
+              <div>
+                <div class="song-tabs" id="song-tabs"></div>
+                <div class="lyric-box">
+                  <div style="font-size:0.78rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem;">
+                    Most Loved Lines
+                  </div>
+                  <div id="song-lyrics"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MEMORIES -->
+        <section id="memories">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-kicker">Written From The Heart</span>
+              <h2 class="section-title">Chapters I Never Want To Forget</h2>
+              <p class="section-subtitle">
+                Every date, every nervous laugh, one tiny toy bike, and the shirt I wore twice just
+                to feel that magic again.
+              </p>
+            </div>
+            <div class="timeline-list" id="memories-list"></div>
+            <div class="lyric-ribbon" style="margin-top:2.5rem;">
+              “Tumhi dekho na, yeh kya ho gaya, tumhara hoon main aur tum meri...”
+              <small>Tumhi Dekho Naa • Kabhi Alvida Naa Kehna</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section id="gallery">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-kicker">Captured Moments</span>
+              <h2 class="section-title">Eight Frames of My Favorite Person</h2>
+              <p class="section-subtitle">Click any photo to view it up close with a lyric from Soyel.</p>
+            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
+          </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="quiz">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-kicker">Playful Teasing</span>
+              <h2 class="section-title">How Well Do You Know Soyel’s Heart, Tamima?</h2>
+              <p class="section-subtitle">Every choice comes with a teasing remark or pickup line made just for you.</p>
+            </div>
+            <div class="glass-card quiz-box" id="quiz-box"></div>
+          </div>
+        </section>
+
+        <!-- PUZZLES -->
+        <section id="games">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-kicker">Interactive Puzzles</span>
+              <h2 class="section-title">Solve &amp; Unlock Deep Confessions</h2>
+              <p class="section-subtitle">Unscramble our photo, crack the love ciphers, and try clicking “No” on me.</p>
+            </div>
+            <div class="puzzles-grid">
+              <div class="glass-card" style="text-align:center;">
+                <h3 style="font-family:var(--font-display);font-size:1.45rem;">1. Unscramble Our Memory</h3>
+                <p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">
+                  Slide tiles next to the empty square. Moves: <strong id="slide-moves">0</strong>
+                </p>
+                <div class="slide-board" id="slide-board"></div>
+                <div class="tease-reply hidden" id="slide-win-msg" style="margin-bottom:1rem;">
+                  You fixed the picture! Just like you fixed my shyness at Noodle Time. Look at you—effortlessly breathtaking.
+                </div>
+                <div style="display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary" id="shuffle-slide-btn">Shuffle Again</button>
+                  <button type="button" class="btn btn-gold" id="switch-slide-btn">Switch Photo</button>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:1.75rem;">
+                <div class="glass-card">
+                  <h3 style="font-family:var(--font-display);font-size:1.45rem;" id="cipher-heading">2. Love Cipher (0/4 Cracked)</h3>
+                  <p style="color:var(--gold);font-size:0.9rem;margin:0.5rem 0;" id="cipher-hint"></p>
+                  <p style="letter-spacing:0.2em;font-weight:700;color:#ffb5ca;margin-bottom:0.85rem;" id="cipher-scrambled"></p>
+                  <form id="cipher-form" style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                    <input type="text" class="form-control" id="cipher-input" style="flex:1;min-width:170px;" placeholder="Type your answer..." />
+                    <button type="submit" class="btn btn-primary">Unlock</button>
+                    <button type="button" class="btn btn-secondary" id="cipher-next-btn">Next Clue</button>
+                  </form>
+                  <div class="tease-reply hidden" id="cipher-msg" style="margin-top:0.9rem;"></div>
+                </div>
+
+                <div class="glass-card">
+                  <h3 style="font-family:var(--font-display);font-size:1.4rem;">3. Tease Trap: Will You Keep Feeding Soyel Momos Forever?</h3>
+                  <div class="dodge-arena" id="dodge-arena">
+                    <div id="dodge-controls" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;justify-content:center;">
+                      <button type="button" class="btn btn-primary" id="dodge-yes-btn">Yes, Always!</button>
+                      <button type="button" class="btn btn-secondary" id="dodge-no-btn">No, Eat Yourself!</button>
+                    </div>
+                    <small id="dodge-excuse" style="color:var(--gold);"></small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FLIRT & JOKES -->
+        <section id="flirt">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-kicker">Blush &amp; Laugh</span>
+              <h2 class="section-title">Deep Pickup Lines &amp; Late-Night Jokes</h2>
+              <p class="section-subtitle">Half sweet flirting, half cute jokes—100% effort for Tamima.</p>
+            </div>
+            <div class="split-grid">
+              <div class="glass-card flirt-card">
+                <div>
+                  <span class="memory-tag" id="flirt-tag"></span>
+                  <p class="flirt-quote" id="flirt-quote"></p>
+                  <p id="flirt-lyric" style="color:var(--gold);font-style:italic;font-size:0.92rem;"></p>
+                </div>
+                <div style="margin-top:1.25rem;">
+                  <button type="button" class="btn btn-primary" id="next-flirt-btn">Make Me Blush Again</button>
+                </div>
+              </div>
+              <div class="glass-card flirt-card" style="background:linear-gradient(155deg,rgba(246,201,120,0.14),rgba(25,16,33,0.88));">
+                <div>
+                  <span class="memory-tag" id="joke-tag"></span>
+                  <p class="flirt-quote" id="joke-setup"></p>
+                  <div class="tease-reply hidden" id="joke-punchline" style="margin-top:0.5rem;"></div>
+                </div>
+                <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.25rem;">
+                  <button type="button" class="btn btn-gold" id="reveal-joke-btn">Reveal Punchline</button>
+                  <button type="button" class="btn btn-secondary" id="next-joke-btn">Next Joke</button>
+                </div>
+              </div>
+            </div>
+            <div class="lyric-ribbon" style="margin-top:2.5rem;">
+              “Jaanu na main tujhme mera hissa hai kya, par ajnabi apna mujhe tu laga...”
+              <small>Apnaa Mujhe Tu Lagaa • Sonu Nigam</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- LOVE NOTES -->
+        <section id="notes">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-kicker">Saved Together</span>
+              <h2 class="section-title">Our Shared Love Notes Wall</h2>
+              <p class="section-subtitle">Leave a sweet note, a Duke ride demand, or a momo date reminder.</p>
+            </div>
+            <div class="notes-layout">
+              <form class="glass-card" id="note-form">
+                <h3 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:1rem;">Pin a Note</h3>
+                <div class="form-group">
+                  <label for="note-author">From</label>
+                  <select id="note-author" class="form-control"><option value="Tamima">Tamima</option><option value="Soyel">Soyel</option></select>
+                </div>
+                <div class="form-group">
+                  <label for="note-mood">Mood</label>
+                  <select id="note-mood" class="form-control">
+                    <option value="Be Intehaan Mood">Be Intehaan Mood</option>
+                    <option value="Wanting the Real Duke">Wanting the Real Duke</option>
+                    <option value="Craving Momos at Noodle Time">Craving Momos at Noodle Time</option>
+                    <option value="Missing Your Hug">Missing Your Hug</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="note-lyric">Attach Song Line</label>
+                  <select id="note-lyric" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label for="note-msg">Your Message</label>
+                  <textarea id="note-msg" rows="4" class="form-control" placeholder="Write something cute, flirty, or unforgettable..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Post Love Note</button>
+              </form>
+              <div class="glass-card">
+                <h3 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:1rem;" id="notes-heading">Pinned Notes</h3>
+                <div class="notes-list" id="notes-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p style="font-family:var(--font-display);font-size:1.25rem;color:var(--cream);">
+          Made with Be Intehaan Love by Soyel for Tamima
+        </p>
+        <p style="margin-top:0.35rem;font-size:0.9rem;">
+          31st August 2006 • 20th October 2024 • 14th November 2024 • 14th November 2026
+        </p>
+      </footer>
+    </div>
+
+    <!-- LIGHTBOX MODAL -->
+    <div class="modal-backdrop hidden" id="photo-modal">
+      <div class="glass-card modal-content" id="photo-modal-card">
+        <img id="modal-img" src="" alt="" style="width:100%;max-height:62vh;object-fit:contain;border-radius:14px;background:#08050b;" />
+        <div style="margin-top:1rem;text-align:center;">
+          <h3 id="modal-title" style="font-family:var(--font-display);font-size:1.5rem;"></h3>
+          <p id="modal-caption" style="color:var(--muted);margin:0.4rem 0;"></p>
+          <p id="modal-lyric" style="color:var(--gold);font-style:italic;"></p>
+          <button type="button" class="btn btn-primary" id="close-photo-modal" style="margin-top:1rem;">Close Frame</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECRET LETTER MODAL -->
+    <div class="modal-backdrop hidden" id="letter-modal">
+      <div class="glass-card modal-content" id="letter-modal-card">
+        <span class="section-kicker">From Soyel To Tamima</span>
+        <h2 style="font-family:var(--font-display);font-size:1.95rem;margin-bottom:1rem;">A Letter Kept Just For You</h2>
+        <p style="margin-bottom:0.9rem;color:#f3e1ea;">My dearest Tamima,</p>
+        <p style="margin-bottom:0.9rem;color:#e6d0dc;">
+          Even before 20th October 2024 made us official, and long after that shy plate of momos at Noodle Time on 14th November 2024, you’ve been my favorite part of every single day. The girl born on 31st August 2006 somehow walked into my life and turned ordinary days into memories I want to wear like that same shirt from 14th November 2026.
+        </p>
+        <p style="margin-bottom:0.9rem;color:#e6d0dc;">
+          I teased you with a miniature toy bike when you asked for my Duke—only because no matter what you ride or where we go, I want to be the one beside you, holding your hand and making you smile until your cheeks hurt.
+        </p>
+        <p style="color:var(--gold);font-style:italic;margin-bottom:1.25rem;">
+          “Koi kasar na rahe, meri khabar na rahe, chhoo le mujhe is qadar, be intehaan.”
+        </p>
+        <button type="button" class="btn btn-primary" id="close-letter-modal">Always Yours, Soyel ♥</button>
+      </div>
+    </div>
+
+    <script>
+      const PHOTO_BASE = window.location.protocol === 'file:' ? './frontend/public/photos' : '/photos';
+      const photoUrl = (name) => `${PHOTO_BASE}/${name}`;
+
+      // Floating hearts
+      const heartsLayer = document.getElementById('hearts-layer');
+      for (let i = 0; i < 16; i += 1) {
+        const s = document.createElement('span');
+        s.className = 'floating-heart';
+        s.textContent = '♥';
+        s.style.left = `${(i * 6.5 + 3) % 97}%`;
+        s.style.animationDuration = `${10 + (i % 7) * 2.5}s`;
+        s.style.animationDelay = `${(i % 5) * 1.8}s`;
+        s.style.fontSize = `${14 + (i % 4) * 6}px`;
+        heartsLayer.appendChild(s);
+      }
+
+      // Hero polaroids
+      const heroPolaroids = [
+        { img: '01-shoulder-smile.jpg', cap: 'My favorite view' },
+        { img: '07-noodle-time-momo.jpg', cap: 'Momo Queen' },
+        { img: '03-bougainvillea-cheeks.jpg', cap: 'Pinching those cheeks' },
+        { img: '04-feeding-moment-same-shirt.jpg', cap: 'Same shirt, same heart' },
+      ];
+      document.getElementById('hero-polaroids').innerHTML = heroPolaroids
+        .map((p) => `<div class="polaroid-mini"><img src="${photoUrl(p.img)}" alt="${p.cap}"><span>${p.cap}</span></div>`)
+        .join('');
+
+      // Timer
+      function updateTimers() {
+        const start = new Date('2024-10-20T00:00:00+05:30').getTime();
+        const firstMeet = new Date('2024-11-14T16:00:00+05:30').getTime();
+        const now = Date.now();
+        const sec = Math.max(0, Math.floor((now - start) / 1000));
+        document.getElementById('t-days').textContent = Math.floor(sec / 86400);
+        document.getElementById('t-hours').textContent = String(Math.floor((sec % 86400) / 3600)).padStart(2, '0');
+        document.getElementById('t-mins').textContent = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+        document.getElementById('t-secs').textContent = String(sec % 60).padStart(2, '0');
+
+        const daysUntil = (m, d) => {
+          const cur = new Date();
+          let target = new Date(cur.getFullYear(), m, d);
+          if (target < cur) target = new Date(cur.getFullYear() + 1, m, d);
+          return Math.ceil((target.getTime() - cur.getTime()) / 86400000);
+        };
+        document.getElementById('bday-countdown').textContent = `${daysUntil(7, 31)} days until we spoil the girl born in 2006`;
+        document.getElementById('anniv-countdown').textContent = `${daysUntil(9, 20)} days to our next milestone`;
+        document.getElementById('meet-days').textContent = `${Math.floor(Math.max(0, now - firstMeet) / 86400000)} days since that first hand-fed momo`;
+      }
+      updateTimers();
+      setInterval(updateTimers, 1000);
+
+      // Songs & Real MP3 Audio Queue
+      const AUDIO_BASE = window.location.protocol === 'file:' ? './frontend/public/audio' : '/audio';
+      const SONGS = [
+        {
+          id: 'be-intehaan',
+          file: 'be-intehaan.mp3',
+          title: 'Be Intehaan',
+          artist: 'Atif Aslam & Sunidhi Chauhan',
+          movie: 'Race 2',
+          mood: 'Boundless devotion & late-night warmth',
+          lines: [
+            'Suno na, kahe kya suno na... Dil mera suno na, suno zara,',
+            'Be intehaan, be intehaan... Yun pyaar kar, be intehaan,',
+            'Dekha karoon saari umar, tere nishaan, be intehaan...',
+            'Koi kasar na rahe, meri khabar na rahe, chhoo le mujhe is qadar, be intehaan.',
+          ],
+        },
+        {
+          id: 'tumhi-dekho-na',
+          file: 'tumhi-dekho-na.mp3',
+          title: 'Tumhi Dekho Naa',
+          artist: 'Sonu Nigam & Alka Yagnik',
+          movie: 'Kabhi Alvida Naa Kehna',
+          mood: 'Soft magic & stolen glances',
+          lines: [
+            'Tumhi dekho na, yeh kya ho gaya, tumhara hoon main aur tum meri...',
+            'Main hairaan hoon, tumhe kya kahoon, ke din mein hui kaisi chaandani...',
+            'Jaagi jaagi si hai, phir bhi khwaabon mein hai, khoyi khoyi zindagi...',
+          ],
+        },
+        {
+          id: 'apna-mujhe-tu-laga',
+          file: 'apnaa-mujhe-tu-lagaa.mp3',
+          title: 'Apnaa Mujhe Tu Lagaa',
+          artist: 'Sonu Nigam',
+          movie: '1920: Evil Returns',
+          mood: 'Soulful pull & quiet belonging',
+          lines: [
+            'Jaanu na main tujhme mera hissa hai kya, par ajnabi apna mujhe tu laga...',
+            'Jaanu na main tujhse mera rishta hai kya, par ajnabi apna mujhe tu laga...',
+          ],
+        },
+      ];
+
+      let songIdx = 0;
+      let isPlaying = false;
+      const bgAudio = new Audio();
+      bgAudio.preload = 'auto';
+
+      function loadAndPlaySong(idx) {
+        songIdx = ((idx % SONGS.length) + SONGS.length) % SONGS.length;
+        bgAudio.src = `${AUDIO_BASE}/${SONGS[songIdx].file}`;
+        bgAudio.load();
+        bgAudio.play().then(() => {
+          isPlaying = true;
+          renderMusic();
+        }).catch(() => {
+          isPlaying = false;
+          renderMusic();
+        });
+      }
+
+      bgAudio.addEventListener('ended', () => {
+        loadAndPlaySong(songIdx + 1);
+      });
+
+      function renderMusic() {
+        const s = SONGS[songIdx];
+        document.getElementById('song-title').textContent = s.title;
+        document.getElementById('song-meta').innerHTML = `${s.artist} • <em>${s.movie}</em>`;
+        document.getElementById('vinyl-disc').classList.toggle('spinning', isPlaying);
+        document.getElementById('play-toggle-btn').textContent = isPlaying ? '⏸ Pause Music' : '▶ Play Famous Lines';
+        document.getElementById('song-tabs').innerHTML = SONGS.map(
+          (song, idx) => `<button type="button" class="song-tab ${idx === songIdx ? 'active' : ''}" data-song="${idx}"><h4>${idx + 1}. ${song.title}${idx === songIdx && isPlaying ? ' ♪' : ''}</h4><span>${song.artist} (${song.movie}) — ${song.mood}</span></button>`
+        ).join('');
+        document.getElementById('song-lyrics').innerHTML = s.lines.map((l) => `<p class="lyric-line">“${l}”</p>`).join('');
+        document.querySelectorAll('[data-song]').forEach((btn) => {
+          btn.onclick = () => loadAndPlaySong(Number(btn.dataset.song));
+        });
+      }
+      renderMusic();
+
+      document.getElementById('play-toggle-btn').onclick = () => {
+        if (!bgAudio.src) {
+          loadAndPlaySong(0);
+          return;
+        }
+        if (isPlaying) {
+          bgAudio.pause();
+          isPlaying = false;
+          renderMusic();
+        } else {
+          bgAudio.play().then(() => { isPlaying = true; renderMusic(); }).catch(() => {});
+        }
+      };
+      document.getElementById('next-song-btn').onclick = () => loadAndPlaySong(songIdx + 1);
+
+      // Memories
+      const MEMORIES = [
+        {
+          id: 'm1', dateLabel: '31st August 2006', tag: 'Birthday Queen', img: '08-evening-queen.jpg', hearts: 31,
+          title: 'The Day My Favorite Girl Was Born',
+          lyric: 'Main hairaan hoon, tumhe kya kahoon, ke din mein hui kaisi chaandani...',
+          story: 'Before our paths ever crossed, the world became a much prettier place on 31st August 2006—the day you were born. Watching you smile under evening lights still feels like daylight sneaking into my quietest hours.',
+        },
+        {
+          id: 'm2', dateLabel: '20th October 2024', tag: 'Our Anniversary', img: '02-close-hug.jpg', hearts: 20,
+          title: 'The Date Everything Became "Us"',
+          lyric: 'Jaanu na main tujhse mera rishta hai kya, par ajnabi apna mujhe tu laga...',
+          story: '20th October 2024 isn’t just a date on a calendar—it is the day my favorite chapter began. Somehow, you went from someone I was getting to know to the very first person I want to tell everything to, morning and night.',
+        },
+        {
+          id: 'm3', dateLabel: '14th November 2024', tag: 'First Offline Meet', img: '07-noodle-time-momo.jpg', hearts: 114,
+          title: 'Noodle Time, Momos & My Shyest Smile',
+          lyric: 'Tumhi dekho na, yeh kya ho gaya, tumhara hoon main aur tum meri...',
+          story: '14th November 2024 was the day I met Tamima offline for the very first time at Noodle Time restaurant, where everything truly began. We ordered a plate of momos, and I was so shy sitting across from her that I could barely even eat. Seeing me hesitate, she gently picked up a momo from the plate and fed it to me in my hand. That single sweet gesture melted every bit of my nervousness.',
+        },
+        {
+          id: 'm4', dateLabel: 'After One Year', tag: 'Duke & Toy Bike', img: '03-bougainvillea-cheeks.jpg', hearts: 88,
+          title: 'She Asked for My Duke… So I Brought Her a Bike',
+          lyric: 'Suno na, kahe kya suno na... Dil mera suno na, suno zara...',
+          story: 'After one year together, Tamima asked for my sports bike—my Duke. Even though she didn’t know how to ride one yet, she was so eager to drive it herself that I couldn’t help smiling. I promised I would give her my bike, and when she finally came, I surprised her with a miniature toy bike instead! She didn’t get the real engine that day, but she already owned the rider.',
+        },
+        {
+          id: 'm5', dateLabel: '14th November 2026', tag: 'Same Shirt Reunion', img: '04-feeding-moment-same-shirt.jpg', hearts: 143,
+          title: '14th November 2026: The Same Shirt, The Same Heart',
+          lyric: 'Dekha karoon saari umar, tere nishaan, be intehaan...',
+          story: 'When we met again on 14th November 2026, I wore that exact same shirt. Because some memories aren’t meant to stay locked in old photos—they’re meant to be lived all over again with the exact same girl who cured my shyness with a momo.',
+        },
+      ];
+      const savedHearts = JSON.parse(localStorage.getItem('preview_hearts') || '{}');
+      function renderMemories() {
+        document.getElementById('memories-list').innerHTML = MEMORIES.map((m, idx) => {
+          const count = savedHearts[m.id] ?? m.hearts;
+          return `<article class="glass-card memory-card ${idx % 2 === 1 ? 'reverse' : ''}">
+            <div class="memory-photo-wrap"><img src="${photoUrl(m.img)}" alt="${m.title}"></div>
+            <div>
+              <span class="memory-tag">${m.dateLabel} • ${m.tag}</span>
+              <h3 class="memory-title">${m.title}</h3>
+              <p class="memory-story">${m.story}</p>
+              <p class="memory-lyric">♪ “${m.lyric}”</p>
+              <button type="button" class="btn btn-secondary" data-heart="${m.id}">♥ Send Love (${count})</button>
+            </div>
+          </article>`;
+        }).join('');
+        document.querySelectorAll('[data-heart]').forEach((b) => {
+          b.onclick = () => {
+            const id = b.dataset.heart;
+            const mem = MEMORIES.find((x) => x.id === id);
+            savedHearts[id] = (savedHearts[id] ?? mem.hearts) + 1;
+            localStorage.setItem('preview_hearts', JSON.stringify(savedHearts));
+            renderMemories();
+          };
+        });
+      }
+      renderMemories();
+
+      // Gallery
+      const PHOTOS = [
+        { img: '01-shoulder-smile.jpg', title: 'Right Where You Belong', caption: 'Your head on my shoulder, that soft smile, and zero noise in the world.', lyric: 'Be intehaan, be intehaan... Yun pyaar kar, be intehaan.' },
+        { img: '02-close-hug.jpg', title: 'Wrapped in Peace', caption: 'Some hugs fix an entire week in two seconds flat.', lyric: 'Chhoo le mujhe is qadar, be intehaan...' },
+        { img: '03-bougainvillea-cheeks.jpg', title: 'Pinching Those Cheeks', caption: 'In front of pink flowers, though you still outshined every petal.', lyric: 'Ke din mein hui kaisi chaandani...' },
+        { img: '04-feeding-moment-same-shirt.jpg', title: 'The Same Shirt & Your Hand', caption: 'Still feeding me like day one—still making my heart race in the exact same shirt.', lyric: 'Tumhara hoon main aur tum meri...' },
+        { img: '05-sunny-blue-white.jpg', title: 'Sunlight & Us', caption: 'Golden afternoon, blue & white, and my favorite eyes looking at the lens.', lyric: 'Jaagi jaagi si hai, phir bhi khwaabon mein hai...' },
+        { img: '06-peaceful-rest.jpg', title: 'My Safest Place', caption: 'Whenever life gets loud, resting right there is my favorite quiet.', lyric: 'Par ajnabi apna mujhe tu laga...' },
+        { img: '07-noodle-time-momo.jpg', title: 'Momo Queen', caption: 'Where it started: momos, glasses, and the cutest look I ever fell for.', lyric: 'Dil mera suno na, suno zara...' },
+        { img: '08-evening-queen.jpg', title: 'Evening Lights & You', caption: 'Born 31st August 2006—still effortlessly stealing the spotlight.', lyric: 'Dekha karoon saari umar, tere nishaan, be intehaan.' },
+      ];
+      document.getElementById('gallery-grid').innerHTML = PHOTOS.map(
+        (p, i) => `<div class="gallery-card" data-photo="${i}"><img src="${photoUrl(p.img)}" alt="${p.title}"><div class="gallery-info"><h4>${p.title}</h4><p>${p.caption}</p></div></div>`
+      ).join('');
+      const photoModal = document.getElementById('photo-modal');
+      document.querySelectorAll('[data-photo]').forEach((card) => {
+        card.onclick = () => {
+          const p = PHOTOS[Number(card.dataset.photo)];
+          document.getElementById('modal-img').src = photoUrl(p.img);
+          document.getElementById('modal-title').textContent = p.title;
+          document.getElementById('modal-caption').textContent = p.caption;
+          document.getElementById('modal-lyric').textContent = `♪ “${p.lyric}”`;
+          photoModal.classList.remove('hidden');
+        };
+      });
+      document.getElementById('close-photo-modal').onclick = () => photoModal.classList.add('hidden');
+      photoModal.onclick = (e) => { if (e.target === photoModal) photoModal.classList.add('hidden'); };
+
+      // Unlocks tracker
+      const unlocked = new Set(JSON.parse(localStorage.getItem('preview_unlocks') || '[]'));
+      function markUnlocked(id) {
+        unlocked.add(id);
+        localStorage.setItem('preview_unlocks', JSON.stringify([...unlocked]));
+        document.getElementById('unlock-badge-btn').textContent = `Play & Tease (${unlocked.size} Unlocked)`;
+      }
+      document.getElementById('unlock-badge-btn').textContent = `Play & Tease (${unlocked.size} Unlocked)`;
+
+      // Quiz
+      const QUIZ = [
+        {
+          q: '14th November 2024 at Noodle Time: Why could Soyel barely eat his momos?',
+          opts: [
+            { t: 'He was way too shy sitting right in front of you.', ok: true, r: 'Guilty! Looking at you across the table made me forget how hands work. Good thing you fed me yourself—honestly, I still pretend to be shy just so you’ll do it again.' },
+            { t: 'The momos were too spicy for him.', ok: false, r: 'Nice try! The momos weren’t even the hottest thing at that table—you were.' },
+            { t: 'He was busy staring at his phone.', ok: false, r: 'Impossible! When you’re sitting in front of me, my phone goes straight into airplane mode.' },
+          ],
+        },
+        {
+          q: 'When you eagerly asked Soyel for his KTM Duke without knowing how to ride, what did he hand you?',
+          opts: [
+            { t: 'The real Duke keys and a racing helmet.', ok: false, r: 'Relax, Miss Valentino Rossi! Learn the clutch first—until then, you’re sitting right behind me holding onto my waist.' },
+            { t: 'A tiny toy bike after promising you a bike!', ok: true, r: 'Haha yes! Zero petrol, 100% cute, fits in your pocket—and besides, I like being your personal chauffeur.' },
+            { t: 'A bus ticket home.', ok: false, r: 'Excuse me?! I would carry you home on my back before letting you take a bus.' },
+          ],
+        },
+        {
+          q: 'Which date officially started our forever ("Us")?',
+          opts: [
+            { t: '20th October 2024', ok: true, r: 'Spot on, jaan. 20th October 2024—the day my heart signed a lifetime lease with zero exit clause.' },
+            { t: '1st April 2024', ok: false, r: 'April Fools? No chance—loving you is the most serious, favorite thing I have ever done.' },
+            { t: '31st December 2024', ok: false, r: 'Wrong date, right feeling—because with you, every night feels like New Year’s Eve.' },
+          ],
+        },
+        {
+          q: 'What special detail did Soyel repeat when you met again on 14th November 2026?',
+          opts: [
+            { t: 'He wore the exact same shirt from back then.', ok: true, r: 'Yes! Same shirt, same butterflies, only now I’m even more hopelessly in love with you.' },
+            { t: 'He ordered 50 plates of noodles.', ok: false, r: 'Okay I love momos, not a noodle championship! Though if you feed me, I’m not stopping.' },
+            { t: 'He brought two toy bikes.', ok: false, r: 'Don’t tempt me, next time I might wrap a Hot Wheels Duke in a ring box!' },
+          ],
+        },
+        {
+          q: 'Finish the Race 2 lyric: "Koi kasar na rahe, meri khabar na rahe..."',
+          opts: [
+            { t: 'Chhoo le mujhe is qadar, be intehaan.', ok: true, r: 'Mmm, careful reading that out loud—look at me like you do in our photos and I’m really going to love you Be Intehaan.' },
+            { t: 'Bike chala le zara, be intehaan.', ok: false, r: 'Hahaha okay that remix goes hard, but Atif Aslam didn’t sing about your Duke obsession!' },
+            { t: 'Momo khila de zara, be intehaan.', ok: false, r: 'Honestly? Both versions apply to us. Come closer and test which one wins.' },
+          ],
+        },
+      ];
+      let qStep = 0; let qScore = 0; let qPicked = null;
+      function renderQuiz() {
+        const box = document.getElementById('quiz-box');
+        if (qStep >= QUIZ.length) {
+          markUnlocked('quiz-letter');
+          box.innerHTML = `<div style="text-align:center;padding:1rem 0;">
+            <h3 style="font-family:var(--font-display);font-size:1.85rem;color:var(--gold);">You Scored ${qScore} / ${QUIZ.length}!</h3>
+            <p style="margin:1rem auto;max-width:540px;color:#f3dce7;">Whether you answered seriously or picked cheeky options just to tease me—you still hold 100% of my heart, Tamima.</p>
+            <p style="font-style:italic;color:#ffb5ca;margin-bottom:1.25rem;">“Jaanu na main tujhme mera hissa hai kya, par ajnabi apna mujhe tu laga...”</p>
+            <button type="button" class="btn btn-secondary" id="restart-quiz-btn">Play Again</button>
+          </div>`;
+          document.getElementById('restart-quiz-btn').onclick = () => { qStep = 0; qScore = 0; qPicked = null; renderQuiz(); };
+          return;
+        }
+        const cur = QUIZ[qStep];
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;color:var(--gold);font-size:0.88rem;margin-bottom:0.85rem;">
+            <span>Question ${qStep + 1} of ${QUIZ.length}</span><span>Score: ${qScore}</span>
+          </div>
+          <h3 style="font-family:var(--font-display);font-size:1.42rem;">${cur.q}</h3>
+          <div class="quiz-options">
+            ${cur.opts.map((o, i) => `<button type="button" class="quiz-option ${qPicked === i ? (o.ok ? 'selected-right' : 'selected-wrong') : ''}" data-qopt="${i}" ${qPicked !== null ? 'disabled' : ''}>${o.t}</button>`).join('')}
+          </div>
+          ${qPicked !== null ? `<div class="tease-reply"><strong>Soyel says:</strong> ${cur.opts[qPicked].r}<div style="margin-top:0.9rem;"><button type="button" class="btn btn-primary" id="next-q-btn">${qStep + 1 < QUIZ.length ? 'Next Question' : 'See My Verdict'}</button></div></div>` : ''}
+        `;
+        document.querySelectorAll('[data-qopt]').forEach((b) => {
+          b.onclick = () => {
+            qPicked = Number(b.dataset.qopt);
+            if (cur.opts[qPicked].ok) qScore += 1;
+            renderQuiz();
+          };
+        });
+        const nextBtn = document.getElementById('next-q-btn');
+        if (nextBtn) nextBtn.onclick = () => { qStep += 1; qPicked = null; renderQuiz(); };
+      }
+      renderQuiz();
+
+      // Sliding Puzzle
+      let slidePhotoIdx = 3;
+      let slideMoves = 0;
+      let board = [];
+      function shuffleBoard() {
+        board = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+        let blank = 8;
+        for (let i = 0; i < 28; i += 1) {
+          const r = Math.floor(blank / 3); const c = blank % 3;
+          const n = [];
+          if (r > 0) n.push(blank - 3);
+          if (r < 2) n.push(blank + 3);
+          if (c > 0) n.push(blank - 1);
+          if (c < 2) n.push(blank + 1);
+          const pick = n[Math.floor(Math.random() * n.length)];
+          [board[blank], board[pick]] = [board[pick], board[blank]];
+          blank = pick;
+        }
+        slideMoves = 0;
+        document.getElementById('slide-win-msg').classList.add('hidden');
+        renderSlideBoard();
+      }
+      function renderSlideBoard() {
+        document.getElementById('slide-moves').textContent = slideMoves;
+        const img = photoUrl(PHOTOS[slidePhotoIdx].img);
+        const container = document.getElementById('slide-board');
+        container.innerHTML = board.map((v, i) => {
+          if (v === 8) return '<div class="slide-tile blank"></div>';
+          const or = Math.floor(v / 3); const oc = v % 3;
+          return `<button type="button" class="slide-tile" data-tile="${i}" style="background-image:url(${img});background-position:${oc * 50}% ${or * 50}%;"></button>`;
+        }).join('');
+        container.querySelectorAll('[data-tile]').forEach((b) => {
+          b.onclick = () => {
+            const idx = Number(b.dataset.tile);
+            const blank = board.indexOf(8);
+            const dist = Math.abs(Math.floor(idx / 3) - Math.floor(blank / 3)) + Math.abs((idx % 3) - (blank % 3));
+            if (dist !== 1) return;
+            [board[idx], board[blank]] = [board[blank], board[idx]];
+            slideMoves += 1;
+            if (board.every((v, k) => v === k)) {
+              document.getElementById('slide-win-msg').classList.remove('hidden');
+              markUnlocked('photo-puzzle');
+            }
+            renderSlideBoard();
+          };
+        });
+      }
+      shuffleBoard();
+      document.getElementById('shuffle-slide-btn').onclick = shuffleBoard;
+      document.getElementById('switch-slide-btn').onclick = () => { slidePhotoIdx = (slidePhotoIdx + 1) % PHOTOS.length; shuffleBoard(); };
+
+      // Word Cipher
+      const CIPHERS = [
+        { id: 'c1', ans: 'NOODLE TIME', hint: 'The restaurant where we first met offline on 14th Nov 2024.', reward: 'Every restaurant in the city has food, but only Noodle Time turned my nervousness into the sweetest memory of my life.' },
+        { id: 'c2', ans: 'TOY BIKE', hint: 'What Soyel mischievously handed you when you expected his Duke!', reward: 'I owe you one real Duke ride—payment accepted strictly in tight hugs from the back seat.' },
+        { id: 'c3', ans: 'MOMO', hint: 'The snack you lovingly fed a very shy Soyel by hand.', reward: 'No chef on earth can make anything taste as unforgettable as the bite you handed me yourself.' },
+        { id: 'c4', ans: 'BE INTEHAAN', hint: 'Atif Aslam’s Race 2 anthem that describes how Soyel loves you.', reward: '"Koi kasar na rahe, meri khabar na rahe, chhoo le mujhe is qadar, be intehaan."' },
+      ];
+      let cIdx = 0; const cSolved = new Set();
+      function renderCipher() {
+        const cur = CIPHERS[cIdx];
+        document.getElementById('cipher-heading').textContent = `2. Love Cipher (${cSolved.size}/${CIPHERS.length} Cracked)`;
+        document.getElementById('cipher-hint').textContent = `Clue: ${cur.hint}`;
+        document.getElementById('cipher-scrambled').textContent = `Scrambled: ${cur.ans.split('').sort().join(' ')}`;
+      }
+      renderCipher();
+      document.getElementById('cipher-form').onsubmit = (e) => {
+        e.preventDefault();
+        const cur = CIPHERS[cIdx];
+        const val = document.getElementById('cipher-input').value.trim().toUpperCase();
+        const msgBox = document.getElementById('cipher-msg');
+        msgBox.classList.remove('hidden');
+        if (val === cur.ans) {
+          cSolved.add(cur.id);
+          markUnlocked(cur.id);
+          msgBox.textContent = `Reward Unlocked: ${cur.reward}`;
+          document.getElementById('cipher-input').value = '';
+          renderCipher();
+        } else {
+          msgBox.textContent = 'Ooh close, gorgeous! Think of Noodle Time, momos, my Duke, or Atif Aslam—and try again!';
+        }
+      };
+      document.getElementById('cipher-next-btn').onclick = () => {
+        cIdx = (cIdx + 1) % CIPHERS.length;
+        document.getElementById('cipher-msg').classList.add('hidden');
+        document.getElementById('cipher-input').value = '';
+        renderCipher();
+      };
+
+      // Dodge Trap
+      const excuses = ['Nice try, Miss Tamima!', 'Nope, you know you’re feeding me momos!', 'That button ran faster than my Duke!', 'Stop chasing "No", you already stole my heart!'];
+      let dodgeN = 0;
+      const dodgeNoBtn = document.getElementById('dodge-no-btn');
+      const dodgeMove = () => {
+        dodgeNoBtn.style.transform = `translate(${Math.round((Math.random() - 0.5) * 200)}px, ${Math.round((Math.random() - 0.5) * 70)}px)`;
+        document.getElementById('dodge-excuse').textContent = excuses[dodgeN % excuses.length];
+        dodgeN += 1;
+      };
+      dodgeNoBtn.onmouseenter = dodgeMove;
+      dodgeNoBtn.onclick = dodgeMove;
+      document.getElementById('dodge-yes-btn').onclick = () => {
+        markUnlocked('tease-trap');
+        document.getElementById('dodge-arena').innerHTML = '<div style="text-align:center;color:#ffe5ee;"><strong>Deal Sealed!</strong> Unlimited momo dates + real Duke rides unlocked for Tamima.</div>';
+      };
+
+      // Flirt & Jokes
+      const FLIRTS = [
+        { tag: 'Deep Romance', line: 'Tamima, people talk about falling in love once, but with you, I fall all over again every time you look up at me through those glasses.', lyric: 'Tumhi dekho na, yeh kya ho gaya...' },
+        { tag: 'Duke Special', line: 'I gave you a toy bike to tease you, jaan—only because the moment you sit behind me on the real Duke, my heartbeat goes faster than the speedometer ever could.', lyric: 'Suno na, kahe kya suno na...' },
+        { tag: 'Noodle Time', line: 'At Noodle Time, I was too shy to even lift a momo. Now? The only thing making me nervous is how good you look standing two inches away.', lyric: 'Be intehaan, be intehaan...' },
+        { tag: 'Same Shirt', line: 'I wore the same shirt on 14th November 2026 for one reason: I wanted the fabric to remember what your warmth felt like when we first started.', lyric: 'Dekha karoon saari umar, tere nishaan...' },
+        { tag: 'Soul Line', line: 'Before you, strangers stayed strangers. Then you walked in and somehow felt like home on day one.', lyric: 'Jaanu na main tujhme mera hissa hai kya...' },
+      ];
+      const JOKES = [
+        { setup: 'Why did Soyel bring a toy bike when Tamima asked for his KTM Duke?', punch: 'Because he didn’t mind her crashing into his heart, but he drew the line at her crashing into a lamppost!' },
+        { setup: 'What’s the difference between a plate of steamed momos and Soyel on 14th November 2024?', punch: 'At least the momos weren’t blushing when Tamima picked them up!' },
+        { setup: 'Why did Soyel wear the exact same shirt on 14th November 2026?', punch: 'Reason 1: Romance. Reason 2: That shirt has a 100% success rate of getting Tamima to feed him.' },
+        { setup: 'What did Soyel’s heart say on 20th October 2024?', punch: '“Error 404: Chill not found. Tamima is officially the admin now.”' },
+      ];
+      let fIdx = 0; let jIdx = 0;
+      function renderFlirtAndJoke() {
+        const f = FLIRTS[fIdx];
+        document.getElementById('flirt-tag').textContent = `${f.tag} • Line ${fIdx + 1}/${FLIRTS.length}`;
+        document.getElementById('flirt-quote').textContent = `“${f.line}”`;
+        document.getElementById('flirt-lyric').textContent = `♪ “${f.lyric}”`;
+        const j = JOKES[jIdx];
+        document.getElementById('joke-tag').textContent = `Comedy Corner • Joke ${jIdx + 1}/${JOKES.length}`;
+        document.getElementById('joke-setup').textContent = j.setup;
+        document.getElementById('joke-punchline').textContent = j.punch;
+      }
+      renderFlirtAndJoke();
+      document.getElementById('next-flirt-btn').onclick = () => { fIdx = (fIdx + 1) % FLIRTS.length; renderFlirtAndJoke(); };
+      document.getElementById('reveal-joke-btn').onclick = () => { document.getElementById('joke-punchline').classList.remove('hidden'); };
+      document.getElementById('next-joke-btn').onclick = () => { jIdx = (jIdx + 1) % JOKES.length; document.getElementById('joke-punchline').classList.add('hidden'); renderFlirtAndJoke(); };
+
+      // Love Notes Wall
+      const noteLyricSel = document.getElementById('note-lyric');
+      SONGS.forEach((s) => s.lines.forEach((l) => {
+        const opt = document.createElement('option');
+        opt.value = l;
+        opt.textContent = `${s.title}: “${l.slice(0, 44)}...”`;
+        noteLyricSel.appendChild(opt);
+      }));
+
+      let notesData = JSON.parse(localStorage.getItem('preview_notes') || 'null') || [
+        {
+          id: 'n1', author: 'Soyel', mood: 'Be Intehaan Mood',
+          songQuote: 'Be intehaan, be intehaan... Yun pyaar kar, be intehaan.',
+          message: 'Dear Tamima, I built this whole site just to make you smile, tease you over that toy bike, and remind you how much I adore you.',
+        },
+      ];
+      function renderNotes() {
+        document.getElementById('notes-heading').textContent = `Pinned Notes (${notesData.length})`;
+        document.getElementById('notes-list').innerHTML = notesData.map((n) => `
+          <div class="note-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+              <strong style="color:var(--gold);">${n.author} • ${n.mood}</strong>
+              <button type="button" data-del-note="${n.id}" style="background:transparent;border:none;color:#cc9eb2;cursor:pointer;font-size:0.82rem;">Remove</button>
+            </div>
+            <p style="margin-bottom:0.45rem;">${n.message.replace(/</g, '&lt;')}</p>
+            <small style="color:#ffb5ca;font-style:italic;">♪ “${n.songQuote}”</small>
+          </div>
+        `).join('');
+        document.querySelectorAll('[data-del-note]').forEach((b) => {
+          b.onclick = () => {
+            notesData = notesData.filter((x) => x.id !== b.dataset.delNote);
+            localStorage.setItem('preview_notes', JSON.stringify(notesData));
+            renderNotes();
+          };
+        });
+      }
+      renderNotes();
+      document.getElementById('note-form').onsubmit = (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('note-msg').value.trim();
+        if (!msg) return;
+        notesData.unshift({
+          id: `n-${Date.now()}`,
+          author: document.getElementById('note-author').value,
+          mood: document.getElementById('note-mood').value,
+          songQuote: noteLyricSel.value,
+          message: msg,
+        });
+        localStorage.setItem('preview_notes', JSON.stringify(notesData));
+        document.getElementById('note-msg').value = '';
+        renderNotes();
+      };
+
+      // Secret Letter Modal
+      const letterModal = document.getElementById('letter-modal');
+      document.getElementById('open-letter-btn').onclick = () => letterModal.classList.remove('hidden');
+      document.getElementById('close-letter-modal').onclick = () => letterModal.classList.add('hidden');
+      letterModal.onclick = (e) => { if (e.target === letterModal) letterModal.classList.add('hidden'); };
+    </script>
+  </body>
+</html>
